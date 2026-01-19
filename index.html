@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Star-Hub — Celebrity Meet & Greet</title>
+    <meta name="description"
+        content="Book celebrity meet & greets, buy tickets, join fan clubs. Premium talent booking and fan experiences." />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="celeb.css">
+    <link rel="stylesheet" href="event.css">
+    <link rel="stylesheet" href="meet.css">
+    <link rel="stylesheet" href="news.css">
+    <link rel="stylesheet" href="cards.css">
+    <link rel="stylesheet" href="auth.css">
+    <link rel="stylesheet" href="testimonials.css">
+    <link rel="stylesheet" href="wiki.css">
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('menuToggle');
+            const nav = document.querySelector('header nav');
+            const navLinks = document.querySelectorAll('header nav a');
+
+            if (menuToggle && nav) {
+                // Toggle the 'active' class on click
+                menuToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    nav.classList.toggle('active');
+                });
+
+                // Close the menu when clicking a link
+                navLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        nav.classList.remove('active');
+                    });
+                });
+
+                // Close the menu when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!nav.contains(e.target) && !menuToggle.contains(e.target)) {
+                        nav.classList.remove('active');
+                    }
+                });
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">
+                <div class="logo">SH</div>
+                <div><strong>Star-Hub</strong>
+                    <div style="font-size:12px;color:var(--muted)">Talent & Meet‑Greet</div>
+                </div>
+            </div>
+            <nav>
+                <a href="#featured">Talent</a>
+                <a href="#events">Events</a>
+                <a href="#meet">Meet & Greet</a>
+                <a href="#cards">Fan Cards</a>
+                <a href="#buzz">Celebrity Buzz</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="cta" id="headerAuthSection">
+                <a class="btn ghost" href="#">Sign in</a>
+                <a class="btn" href="#">Book Talent</a>
+            </div>
+            <div class="menu-toggle" id="menuToggle" aria-label="Open menu"><svg width="28" height="28"
+                    viewBox="0 0 24 24" fill="none">
+                    <path d="M3 6h18M3 12h18M3 18h18" stroke="#fff" stroke-width="1.4" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg></div>
+        </header>
+
+        <!-- HERO -->
+        <section class="hero" role="banner">
+            <div class="hero-inner">
+                <div>
+                    <h1>Book. Meet. Celebrate.</h1>
+                    <p>Experience exclusive meet & greets, buy live event tickets, and join fan clubs for priority
+                        access and behind‑the‑scenes moments with your favourite celebrities.</p>
+                    <div class="hero-ctas">
+                        <a class="btn" href="#events">Explore Events</a>
+                        <a class="btn ghost" href="#cards">Join Fan Club</a>
+                    </div>
+
+                    <div class="stats" style="margin-top:18px">
+                        <div class="stat">
+                            <h3>120+</h3>
+                            <p>Active Celebrities</p>
+                        </div>
+                        <div class="stat">
+                            <h3>20k+</h3>
+                            <p>Fan Members</p>
+                        </div>
+                        <div class="stat">
+                            <h3>5k+</h3>
+                            <p>Events Hosted</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-media" aria-hidden="true">
+                    <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1200&q=80"
+                        alt="Concert stage with spotlight" />
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED CELEBRITIES -->
+        <section id="featured" class="section">
+            <div class="section-header">
+                <h2>Featured Celebrities</h2>
+            </div>
+            <div class="grid">
+            </div>
+
+            <div class="search-container">
+                <button id="findMoreBtn" class="btn" style="padding: 15px 40px; font-size: 1.1rem;">
+                    <i class="fa-solid fa-magnifying-glass" style="margin-right: 10px;"></i> Find More Celebrities
+                </button>
+                <p class="search-hint">Can't find your favorite? Search our extended global database.</p>
+            </div>
+        </section>
+
+        <!-- EVENTS (no prices) -->
+        <section id="events">
+            <div class="section-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <h2>Upcoming Events</h2>
+                <a href="https://seatgeek.com" target="_blank" class="btn">Buy Tickets</a>
+            </div>
+
+            <div class="events-list">
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="https://seatgeek.com" target="_blank" class="btn" style="padding: 14px 40px;">View All
+                    Tickets</a>
+            </div>
+        </section>
+
+        <!-- MEET & GREET EXPERIENCE -->
+
+
+        <section id="meet" class="section">
+            <div class="section-header">
+                <h2>Meet & Greet Experiences</h2>
+            </div>
+            <div class="meetlist">
+                <div class="package">
+                    <div class="package-content">
+                        <h3>Backstage Photo Session</h3>
+                        <p class="meta">One-on-one portrait with professional photographer and a short conversation with
+                            the celebrity.</p>
+                        <p class="bio">Perfect for fans who want a lasting memory of a personal encounter — includes
+                            signed photo and digital copy.</p>
+                        <button class="btn meet-btn">Apply Now</button>
+                    </div>
+                </div>
+                <div class="package">
+                    <div class="package-content">
+                        <h3>Group Meet & Greet</h3>
+                        <p class="meta">Small group photo, autograph session and a moderated Q&A.</p>
+                        <p class="bio">An intimate experience for fan circles and community groups — moderated for
+                            safety and time management.</p>
+                        <button class="btn meet-btn">Apply Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="cards" class="section">
+            <div class="section-header">
+                <h2>Fan Membership Cards</h2>
+                <p class="small">Join a fan club to get priority access, exclusive content, and surprise rewards.</p>
+            </div>
+
+            <div class="membership-grid">
+                <div class="membership-card silver" data-tilt>
+                    <div class="card-glass"></div>
+                    <div class="card-content">
+                        <div class="card-chip"></div>
+                        <div class="card-title">Silver</div>
+                        <ul class="benefits-list">
+                            <li>Early ticket access</li>
+                            <li>Monthly newsletter</li>
+                            <li>Exclusive wallpapers</li>
+                        </ul>
+                        <button class="btn ghost-white">Get Silver</button>
+                    </div>
+                </div>
+
+                <div class="membership-card gold" data-tilt>
+                    <div class="card-glass"></div>
+                    <div class="card-content">
+                        <div class="card-chip"></div>
+                        <div class="card-title">Gold</div>
+                        <ul class="benefits-list">
+                            <li>All Silver benefits</li>
+                            <li>Priority meet slots</li>
+                            <li>Members livestreams</li>
+                        </ul>
+                        <button class="btn gold-btn">Get Gold</button>
+                    </div>
+                </div>
+
+                <div class="membership-card vip" data-tilt>
+                    <div class="card-glass"></div>
+                    <div class="card-content">
+                        <div class="card-chip"></div>
+                        <div class="card-title">VIP</div>
+                        <ul class="benefits-list">
+                            <li>All Gold benefits</li>
+                            <li>Backstage access</li>
+                            <li>Exclusive meet vouchers</li>
+                        </ul>
+                        <button class="btn vip-btn">Get VIP</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- CELEBRITY BUZZ - NEWS CAROUSEL -->
+        <section id="buzz" class="section">
+            <div class="section-header">
+                <h2>Celebrity Buzz</h2>
+            </div>
+            <div class="carousel" id="newsCarousel">
+                <div class="carousel-track" id="newsTrack">
+                </div>
+            </div>
+            <div class="carousel-dots" id="newsDots"></div>
+        </section>
+
+
+
+        <section id="reviews" class="section">
+            <div class="section-header">
+                <h2>What People Say</h2>
+                <p class="small">Trusted by global brands and dedicated fans worldwide.</p>
+            </div>
+
+            <div class="testimonial-grid">
+                <div class="review-card">
+                    <div class="rating">★★★★★</div>
+                    <p class="quote">"Star-Hub made our brand gala effortless. The talent management was exceptional,
+                        handling logistics that other agencies couldn't touch."</p>
+                    <div class="reviewer">
+                        <div class="rev-info">
+                            <strong>Global Events Co.</strong>
+                            <span>Corporate Partner</span>
+                        </div>
+                    </div>
+                    <div class="verified-tag">Verified Business</div>
+                </div>
+
+                <div class="review-card featured-rev">
+                    <div class="rating">★★★★★</div>
+                    <p class="quote">"As a superfan, I was nervous about booking a meet & greet. The platform was
+                        seamless, and the actual experience with the artist was better than I ever imagined."</p>
+                    <div class="reviewer">
+                        <div class="rev-info">
+                            <strong>Sarah J.</strong>
+                            <span>Fan Club Member (VIP)</span>
+                        </div>
+                    </div>
+                    <div class="verified-tag">Verified Fan</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="rating">★★★★★</div>
+                    <p class="quote">"The transparency of the booking process and the quality of the Fan Membership
+                        cards are industry-leading. Truly a premium service."</p>
+                    <div class="reviewer">
+                        <div class="rev-info">
+                            <strong>Marcus Wright</strong>
+                            <span>Talent Manager</span>
+                        </div>
+                    </div>
+                    <div class="verified-tag">Verified Industry</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA BANNER -->
+        <section class="section">
+            <div class="cta-banner">
+                <h2>Ready to give your fans unforgettable moments?</h2>
+                <p class="small">Start by browsing talent, exploring events, or joining a fan club — we manage the rest.
+                </p>
+                <div style="margin-top:12px"><a class="btn" href="#featured">Start Booking</a> <a class="btn ghost"
+                        href="#contact">Contact Sales</a></div>
+            </div>
+        </section>
+
+        <!-- Footer (restored simpler professional footer) -->
+        <footer id="contact">
+            <div class="footer-grid">
+                <div>
+                    <h4>Company</h4>
+                    <a href="#">About</a>
+                    <a href="#">Our Team</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Press</a>
+                </div>
+                <div>
+                    <h4>Talent</h4>
+                    <a href="#">All Celebrities</a>
+                    <a href="#">Musicians</a>
+                    <a href="#">Actors</a>
+                    <a href="#">Influencers</a>
+                </div>
+                <div>
+                    <h4>Support</h4>
+                    <a href="#">Contact Us</a>
+                    <a href="#">FAQs</a>
+                    <a href="#">Booking Policy</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <div class="contact-lines">
+                        <p id="footerEmail">Email: </p>
+                        <p id="footerAddress">Address:</p>
+                        <p>Business hours: Mon–Fri 9:00–18:00 (PST)</p>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top:18px;text-align:center;color:var(--muted)">&copy; 2026 Star-Hub Talent. All rights
+                reserved.</div>
+        </footer>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="config.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="./celeb.js"></script>
+    <script type="module" src="./event.js"></script>
+    <script type="module" src="./news.js"></script>
+    <script type="module" src="./cards.js"></script>
+    <script type="module" src="./wiki.js"></script>
+
+    <script type="module" src="./website.js"></script>
+    <script type="module">
+        // Call the check immediately
+        window.checkSiteVisibility();
+    </script>
+</body>
+
+</html>
