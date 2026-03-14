@@ -151,27 +151,106 @@ function setupHeaderAuth() {
 }
 
 async function fetchCelebrityData(name) {
-    const url = `https://en.wikipedia.org/w/api.php?action=query&format=json&prop=extracts|pageimages&exintro&explaintext&titles=${encodeURIComponent(name)}&pithumbsize=1000&origin=*`;
 
     try {
-        const res = await fetch(url);
-        const data = await res.json();
-        const page = Object.values(data.query.pages)[0];
 
-        if (page.missing) throw new Error("Profile not found");
+        const searchUrl =
+            `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(name)}&format=json&origin=*`;
 
+        const searchRes = await fetch(searchUrl);
+        const searchData = await searchRes.json();
+
+        if (!searchData.query.search.length)
+            throw new Error("Profile not found");
+
+
+        let page = null;
+
+        for (let i = 0; i < searchData.query.search.length; i++) {
+
+            const title = searchData.query.search[i].title;
+
+            const pageUrl =
+                `https://en.wikipedia.org/w/api.php?action=query&format=json&prop=extracts|pageimages|categories&exintro&explaintext&titles=${encodeURIComponent(title)}&pithumbsize=1000&cllimit=50&origin=*`;
+
+            const res = await fetch(pageUrl);
+            const data = await res.json();
+
+            const p = Object.values(data.query.pages)[0];
+
+            if (!p.extract) continue;
+            if (p.extract.includes("may refer to")) continue;
+
+            // ---------- CHECK HUMAN ----------
+            let isHuman = false;
+            let isDead = false;
+
+            if (p.categories) {
+
+                for (const c of p.categories) {
+
+                    const cat = c.title.toLowerCase();
+
+                    if (cat.includes("births")) isHuman = true;
+                    if (cat.includes("people")) isHuman = true;
+
+                    if (cat.includes("deaths")) isDead = true;
+
+                    if (cat.includes("companies")) isHuman = false;
+                    if (cat.includes("films")) isHuman = false;
+                    if (cat.includes("cities")) isHuman = false;
+                }
+            }
+
+            if (!isHuman) continue;
+
+            p.isDead = isDead;
+            page = p;
+            break;
+        }
+
+
+        // ---------- NOT HUMAN → GO HOME ----------
+        if (!page) {
+            window.location.href = "../index.html";
+            return;
+        }
+
+
+        // ---------- UI ----------
         document.getElementById('celebName').innerText = page.title;
-        document.getElementById('celebBio').innerText = page.extract || "Biography details are restricted.";
 
-        // Reliable fallback image
-        const imageUrl = page.thumbnail?.source || 'https://placehold.co/600x900/1a1a1c/d4af37?text=No+Image';
+        document.getElementById('celebBio').innerText =
+            page.extract || "Biography details are restricted.";
+
+
+        const imageUrl =
+            page.thumbnail?.source ||
+            'https://placehold.co/600x900/1a1a1c/d4af37?text=No+Image';
+
         document.getElementById('celebImg').src = imageUrl;
-        document.getElementById('heroBg').style.backgroundImage = `url('${imageUrl}')`;
+        document.getElementById('heroBg').style.backgroundImage =
+            `url('${imageUrl}')`;
+
+
+        // ---------- IF DEAD → HIDE CARDS ----------
+        if (page.isDead) {
+
+            document.querySelector(".action-card.booking").style.display = "none";
+            document.querySelector(".action-card.meet").style.display = "none";
+            document.querySelector(".action-card.membership").style.display = "none";
+
+        }
+
 
         document.getElementById('loader').style.display = 'none';
         document.getElementById('renderArea').style.display = 'block';
-        initRequestHandlers(page.title); // Initialize the buttons
+
+        initRequestHandlers(page.title);
+
     } catch (error) {
-        document.getElementById('loader').innerHTML = `<p>${error.message}</p>`;
+
+        document.getElementById('loader').innerHTML =
+            `<p>${error.message}</p>`;
     }
 }
